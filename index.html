@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mindfulness Observe Activity</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+        body { font-family: 'Alegreya', serif; }
+        .fade-in { animation: fadeIn 1.5s ease forwards; }
+        .fade-out { animation: fadeOut 1.5s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+        .bg-overlay { background: rgba(15, 25, 35, 0.55); }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); transition: background 0.4s; }
+        .dot.active { background: rgba(255,255,255,0.85); }
+    </style>
+ </head>
+ <body class="m-0 p-0 w-full bg-gradient-to-br from-slate-900 to-slate-800" style="min-height:100vh">
+  <div class="relative w-full" style="min-height:100vh">
+   <div class="absolute inset-0 bg-gradient-to-br from-slate-900/90 to-slate-800/90"></div>
+   <main class="relative z-10 flex flex-col items-center justify-center text-center px-6 text-white" style="min-height:100vh">
+    <!-- Intro -->
+    <div id="intro-screen" class="max-w-2xl space-y-6">
+     <h1 class="text-5xl md:text-6xl font-medium mb-4">Mindful Observe</h1>
+     <p class="text-xl md:text-2xl leading-relaxed opacity-90">
+       Take a moment to observe words as they gently appear and fade away.<br>
+       <span class="text-sm opacity-75">A 3-minute mindfulness activity</span>
+     </p>
+     <button id="begin-btn" class="mt-6 px-8 py-3 rounded-full text-lg tracking-wide bg-blue-500 hover:bg-blue-600 transition hover:scale-105 font-semibold" onclick="startActivity()">
+       Begin
+     </button>
+    </div>
+
+    <!-- Word display -->
+    <div id="word-screen" class="hidden flex-col items-center justify-center gap-8 w-full">
+     <p id="word-display" class="text-7xl md:text-8xl font-medium tracking-wide text-white"></p>
+     <div id="dots" class="flex gap-2 mt-8"></div>
+    </div>
+
+    <!-- Closing -->
+    <div id="closing-screen" class="hidden max-w-2xl space-y-6">
+     <h2 class="text-4xl md:text-5xl font-medium">Thank You</h2>
+     <p class="text-lg md:text-xl leading-relaxed opacity-90">
+       You've completed the mindfulness observation activity.<br>
+       <span class="text-sm opacity-75">Take a moment to notice how you feel.</span>
+     </p>
+    </div>
+   </main>
+  </div>
+
+  <script>
+        const words = ['Yellow','Serendipitous','Light','Friendships','Giggles','Super','Downtown','Molecule','Sincere','Fragment','Mountain','Complexity'];
+        let current = 0;
+
+        // Build dots
+        const dotsContainer = document.getElementById('dots');
+        words.forEach(() => { const d = document.createElement('span'); d.className = 'dot'; dotsContainer.appendChild(d); });
+        const dots = dotsContainer.querySelectorAll('.dot');
+
+        function startActivity() {
+            document.getElementById('intro-screen').classList.add('hidden');
+            const ws = document.getElementById('word-screen');
+            ws.classList.remove('hidden');
+            ws.classList.add('flex');
+            showWord();
+        }
+
+        function showWord() {
+            if (current >= words.length) { showClosing(); return; }
+            const el = document.getElementById('word-display');
+            el.textContent = words[current];
+            el.className = 'text-7xl md:text-8xl font-medium tracking-wide fade-in text-white';
+            dots[current].classList.add('active');
+
+            setTimeout(() => {
+                el.className = 'text-7xl md:text-8xl font-medium tracking-wide fade-out text-white';
+                setTimeout(() => { current++; showWord(); }, 1500);
+            }, 8000);
+        }
+
+        function showClosing() {
+            document.getElementById('word-screen').classList.add('hidden');
+            const cs = document.getElementById('closing-screen');
+            cs.classList.remove('hidden');
+            cs.classList.add('fade-in');
+        }
+    </script>
+ </body>
+</html>
